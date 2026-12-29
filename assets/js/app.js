@@ -183,6 +183,64 @@
     observeReveals(container);
   }
 
+  const projectSummaryCanvas = document.createElement("canvas");
+  const projectSummaryContext = projectSummaryCanvas.getContext("2d");
+  const projectSummaryObserver = typeof ResizeObserver === "function"
+    ? new ResizeObserver((entries) => entries.forEach((entry) => fitProjectSummary(entry.target)))
+    : null;
+
+  function fitProjectSummary(element) {
+    if (!element) return;
+    const fullText = element.dataset.fullSummary || element.textContent.trim();
+    if (!fullText) return;
+
+    element.dataset.fullSummary = fullText;
+    element.setAttribute("aria-label", fullText);
+    element.title = fullText;
+
+    const availableWidth = element.clientWidth;
+    if (!availableWidth || !projectSummaryContext) return;
+
+    const style = window.getComputedStyle(element);
+    projectSummaryContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const parsedLetterSpacing = Number.parseFloat(style.letterSpacing);
+    const letterSpacing = Number.isFinite(parsedLetterSpacing) ? parsedLetterSpacing : 0;
+    const measure = (value) => projectSummaryContext.measureText(value).width
+      + Math.max(value.length - 1, 0) * letterSpacing;
+
+    if (measure(fullText) <= availableWidth) {
+      element.textContent = fullText;
+      return;
+    }
+
+    // Add complete words only; never leave a partially visible final word.
+    const words = fullText.trim().split(/\s+/u);
+    let visibleText = "";
+    for (const word of words) {
+      const candidate = visibleText ? `${visibleText} ${word}` : word;
+      if (measure(`${candidate}…`) > availableWidth) break;
+      visibleText = candidate;
+    }
+    element.textContent = visibleText ? `${visibleText}…` : "…";
+  }
+
+  function releaseProjectSummaries(container) {
+    if (!container || !projectSummaryObserver) return;
+    $$(".project-summary", container).forEach((element) => projectSummaryObserver.unobserve(element));
+  }
+
+  function prepareProjectSummaries(container) {
+    if (!container) return;
+    $$(".project-summary", container).forEach((element) => {
+      fitProjectSummary(element);
+      projectSummaryObserver?.observe(element);
+    });
+  }
+
+  function fitAllProjectSummaries() {
+    $$(".project-summary").forEach(fitProjectSummary);
+  }
+
   function createProjectCard(project, index, compact = false) {
     const image = project.image ? `<img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.title)} interface preview" loading="lazy" decoding="async" />` : `
       <div class="project-art" aria-hidden="true"><span class="project-art-icon"><i class="${escapeHTML(project.icon || "ri-code-box-line")}"></i></span><span class="project-art-label">MHM · ${escapeHTML(project.id.toUpperCase())}</span></div>`;
@@ -200,10 +258,10 @@
     return `
       <article class="project-card ${compact ? "project-card-compact" : ""} reveal" data-project-id="${escapeHTML(project.id)}" style="--reveal-delay:${Math.min(index % 4, 3) * 65}ms">
         <div class="project-cover">${image}${project.featured ? `<span class="project-badge"><i class="ri-pushpin-line" aria-hidden="true"></i>${escapeHTML(text("projects.pinned"))}</span>` : ""}</div>
-        <div class="project-content">
+        <div class="project-content" role="group" tabindex="0" aria-label="${escapeHTML(language === "id" ? `Detail proyek ${project.title}` : `Project details for ${project.title}`)}">
           <div class="project-meta-row"><span class="project-status">${escapeHTML(localize(project.status))}</span><span class="project-number">${String(index + 1).padStart(2, "0")}</span></div>
           <h3>${escapeHTML(project.title)}</h3>
-          <p class="project-summary">${escapeHTML(localize(project.summary))}</p>
+          <p class="project-summary" data-full-summary="${escapeHTML(localize(project.summary))}">${escapeHTML(localize(project.summary))}</p>
           ${collab}
           ${tags ? `<div class="project-tags">${tags}</div>` : ""}
           <div class="project-actions">${action}</div>
@@ -220,14 +278,18 @@
     if (!projectGrid) return;
     const all = sortedProjects();
     const featured = all.filter((project) => project.featured);
+    releaseProjectSummaries(projectGrid);
     projectGrid.innerHTML = featured.map((project, index) => createProjectCard(project, index, false)).join("");
+    prepareProjectSummaries(projectGrid);
     observeReveals(projectGrid);
     if (modalPanel?.classList.contains("is-open")) renderProjectArchive();
   }
 
   function renderProjectArchive() {
     if (!projectModalGrid) return;
+    releaseProjectSummaries(projectModalGrid);
     projectModalGrid.innerHTML = sortedProjects().map((project, index) => createProjectCard(project, index, false)).join("");
+    prepareProjectSummaries(projectModalGrid);
     observeReveals(projectModalGrid);
   }
 
@@ -470,7 +532,10 @@
   window.addEventListener("scroll", () => {
     if (!scrollTicking) { requestAnimationFrame(updateScrollUI); scrollTicking = true; }
   }, { passive: true });
-  window.addEventListener("resize", updateScrollUI, { passive: true });
+  window.addEventListener("resize", () => {
+    updateScrollUI();
+    if (!projectSummaryObserver) fitAllProjectSummaries();
+  }, { passive: true });
   window.addEventListener("load", () => document.body.classList.add("is-loaded"), { once: true });
 
   setTheme(theme);

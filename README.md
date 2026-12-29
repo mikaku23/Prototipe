@@ -56,3 +56,10 @@ Edit `assets/js/TechCarier.js` for timeline events. The completed/current/upcomi
 ### Chatbot model routing
 
 The default model is `deepseek/deepseek-chat`, matching the supplied Laravel service. `OPENROUTER_MODEL` can override it server-side. `OPENROUTER_API_KEY` remains a Secret and is never sent to the browser.
+
+## Project card behavior (v2)
+
+- Every project card uses a consistent height across the selected-project area and the **All Projects** archive.
+- Project descriptions remain on one line. When the text is too long, it is shortened at a complete-word boundary and ends with an ellipsis; the full description remains available to assistive technology and on hover.
+- The card's detail area scrolls vertically when its content exceeds the available space. The scrollbar is visually hidden, while touch scrolling and keyboard focus remain supported.
+- The summary recalculates when its available width changes, including desktop, tablet, mobile, and language changes.
