@@ -47,7 +47,7 @@ The chatbot endpoint requires a serverless runtime. Do not open `index.html` dir
 
 ## Add a project
 
-Edit `assets/js/DataProject.js`. Add a new object to `window.PROJECT_DATA`, set `featured: true` to display it on the main page, and supply a real GitHub repository URL in `githubUrl`. The project count updates automatically from the array length. A project with a blank `githubUrl` displays an Add placeholder rather than a broken link.
+Edit `assets/js/DataProject.js`. Add a new object to `window.PROJECT_DATA` and set `featured: true` to show it in the main **Selected Projects** section; other projects remain available in the **All Projects** archive. Supply a valid GitHub repository URL in `githubUrl` when available. Optionally add `demoUrl` with an HTTPS deployment URL to show a **Live Demo** link. The demo button is omitted automatically when `demoUrl` is blank or invalid, so projects without a hosted demo do not show an empty or misleading button. The project count updates automatically from the data array length.
 
 ## Update the timeline and current focus
 

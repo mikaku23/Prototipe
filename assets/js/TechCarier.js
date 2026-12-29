@@ -72,12 +72,12 @@ window.TECH_CARRIER_DATA = [
   {
     id: "pos-collab-2026",
     period: { id: "Nov 2026 — Des 2026", en: "Nov 2026 — Dec 2026" },
-    title: { id: "Sistem Kasir (Point-of-Sale)", en: "Point-of-Sale System" },
+    title: { id: "MINI MART — Sistem Kasir POS", en: "MINI MART — Point-of-Sale System" },
     summary: {
-      id: "Add detail pengembangan, peran kolaborasi, dan teknologi yang digunakan.",
-      en: "Add details about the development, collaboration role, and technologies used."
+      id: "Mengembangkan sistem kasir minimarket dengan backend Bash dan MySQL, antarmuka CLI serta Web GUI, pengelolaan produk dan stok berbasis batch/FEFO, transaksi penjualan, riwayat, dan laporan keuangan.",
+      en: "Developed a minimarket POS with a Bash and MySQL backend, CLI and Web GUI interfaces, product and batch/FEFO inventory management, sales transactions, history, and financial reports."
     },
-    start: "2026-11-01", end: "2026-12-31", type: "project", placeholder: true
+    start: "2026-11-01", end: "2026-12-31", type: "project"
   },
   {
     id: "next-growth",

@@ -265,7 +265,7 @@ img { display: block; max-width: 100%; }
 .project-collaboration i { color: var(--accent); font-size: 12px; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 17px; }
 .project-tags span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--surface-soft); font-size: 8px; font-weight: 670; }
-.project-actions { display: flex; align-items: center; gap: 8px; padding-top: 13px; border-top: 1px solid var(--line); }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 13px; border-top: 1px solid var(--line); }
 .project-github { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-size: 10px; font-weight: 750; transition: color .2s ease; }
 .project-github:hover { color: var(--accent); }
 .project-github i { font-size: 15px; }
@@ -295,7 +295,10 @@ img { display: block; max-width: 100%; }
 .project-modal-grid .project-actions { flex-shrink: 0; }
 .project-modal-grid .project-tags { display: flex; }
 .project-modal-grid .project-actions { margin-top: auto; }
-.project-github { min-height: 38px; padding: 0 13px; border-radius: 12px; font-size: 10px; }
+.project-action-link { min-height: 38px; padding: 0 13px; border-radius: 12px; font-size: 10px; }
+.project-action-link i { font-size: 14px; }
+.project-demo { border-color: rgba(132, 192, 255, .3); }
+.project-demo:hover { border-color: rgba(132, 192, 255, .58); }
 
 /* Now cards */
 .now-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
